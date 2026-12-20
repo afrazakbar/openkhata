@@ -1,0 +1,6 @@
+{
+  "name": "OpenKhata",
+  "description": "Offline-first open-source Indian billing, GST invoicing, inventory, POS, and double-entry accounting app.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

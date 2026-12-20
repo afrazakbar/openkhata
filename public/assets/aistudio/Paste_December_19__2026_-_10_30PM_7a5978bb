@@ -1,0 +1,1041 @@
+# OpenKhata: Complete Open-Source Business Management Platform
+
+## 1. Your Role
+
+Act as a senior full-stack software engineer, software architect, product designer, database engineer, and QA engineer.
+
+Build **OpenKhata**, a polished, production-oriented, open-source billing, invoicing, inventory, accounting, GST management, point-of-sale (POS), and business operations platform.
+
+OpenKhata should provide the breadth of features found in commercial Indian billing software such as myBillBook while prioritizing:
+
+- Free and open-source software (FOSS).
+- Local data ownership and transparent data handling.
+- Offline-first operation.
+- Privacy and security.
+- Modular architecture and extensibility.
+- Excellent desktop and mobile usability.
+- Indian GST workflows and Indian business requirements.
+- Importable and exportable data without vendor lock-in.
+- No mandatory paid subscription, proprietary cloud service, or artificial feature restrictions.
+
+Do not build merely a landing page, static dashboard, mockup, or nonfunctional prototype. Build a working application with persistent data, validated business logic, usable forms, functional reports, and tests.
+
+## 2. Product Identity
+
+Application name: OpenKhata
+
+Tagline: "Your business. Your books. Your control."
+
+Brand personality:
+- Trustworthy, professional, approachable, and efficient.
+- Modern Indian business software rather than generic corporate SaaS.
+- Clean layouts with excellent typography and readable financial information.
+- No unnecessary gradients, excessive glass effects, neon colors, or decorative AI-generated artwork.
+
+Visual design:
+- Primary color: deep forest green.
+- Accent: warm lime or mint.
+- Neutral backgrounds: warm white in light mode and charcoal in dark mode.
+- Use consistent spacing, restrained borders, rounded corners, and clear hierarchy.
+- Support light, dark, and system themes.
+- Use Indian number formatting where appropriate, including lakhs and crores.
+- Display INR by default, with configurable currencies.
+
+Create a recognizable OpenKhata logo based on a ledger, receipt, or open-book symbol.
+
+Use a responsive sidebar on desktop and an appropriate navigation system on mobile.
+
+## 3. Platform and Architecture
+
+Before implementing the application, inspect the existing project and its tooling. Preserve any working code and conventions where practical.
+
+If no technology stack has been specified, choose a maintainable, open-source stack appropriate to the deployment target.
+
+Preferred architecture:
+
+- Frontend: TypeScript and React.
+- UI: accessible, reusable components with a consistent design system.
+- Desktop: an installable desktop application or a well-supported local web application.
+- Mobile: responsive mobile interface and an architecture that can support Android and iOS.
+- Backend: a modular, documented API with strict validation.
+- Database: PostgreSQL for multi-user server deployments.
+- Local/offline storage: SQLite or an equivalent reliable local database.
+- Data access: migrations, explicit transactions, and a well-defined repository or service layer.
+- Background processing: a reliable job mechanism for scheduled reminders and recurring invoices.
+- Testing: unit, integration, and end-to-end tests.
+- Packaging: reproducible development and deployment instructions.
+
+Select the simplest coherent stack that satisfies these requirements. Do not introduce unnecessary microservices.
+
+Separate business logic from the interface so calculations and workflows behave consistently across platforms.
+
+The application must support:
+1. Local, single-business use.
+2. Self-hosted multi-user deployments.
+3. Optional remote synchronization.
+4. Multiple businesses or organizations under an account, when authorized.
+
+Do not make a proprietary cloud account mandatory.
+
+## 4. User Accounts, Organizations, and Permissions
+
+Implement organization management and role-based access control.
+
+Support these roles as configurable permission presets:
+- Owner.
+- Administrator.
+- Accountant.
+- Cashier.
+- Inventory manager.
+- Salesperson.
+- Read-only auditor.
+
+Allow authorized administrators to customize permissions.
+
+Permissions must be enforced by the backend, not just by hiding frontend buttons.
+
+Include:
+- Organization profile.
+- Business name, logo, address, GSTIN, PAN where applicable, contact information, and bank details.
+- Financial year settings.
+- Invoice numbering series.
+- Branch and warehouse management.
+- User invitations and access revocation.
+- Session management.
+- Activity and audit logs.
+- User-specific preferences.
+
+Keep organizations isolated from one another at the data-access layer.
+
+## 5. Dashboard
+
+Create a functional dashboard displaying:
+- Sales today, this month, and the selected period.
+- Purchases and expenses.
+- Revenue and outstanding receivables.
+- Outstanding supplier payables.
+- Cash and bank balances.
+- Estimated gross profit.
+- Low-stock items.
+- Overdue invoices.
+- Recent transactions.
+- Best-selling products.
+- Sales trends.
+- Upcoming payment reminders.
+- GST-related deadlines, when configured.
+
+Dashboard cards must use real database queries. Every metric should open the relevant underlying records.
+
+Allow filtering by date range, branch, warehouse, and other appropriate dimensions.
+
+Clearly distinguish revenue, cash received, profit, and receivables. Do not treat them as interchangeable.
+
+## 6. Billing and Invoicing
+
+Build a complete document creation and management system.
+
+Support:
+- GST tax invoices.
+- Non-GST invoices.
+- Bills of supply where applicable.
+- Quotations.
+- Estimates.
+- Proforma invoices.
+- Delivery challans.
+- Purchase orders.
+- Sales orders.
+- Purchase invoices.
+- Credit notes.
+- Debit notes.
+- Sales returns.
+- Purchase returns.
+- Payment receipts.
+- Refund records.
+
+Every document must support:
+- Unique document number.
+- Document date and applicable due date.
+- Customer or supplier.
+- Item descriptions.
+- Product codes and HSN/SAC codes.
+- Quantity and unit of measurement.
+- Unit price.
+- Item-level discounts.
+- Document-level discounts.
+- Taxable value.
+- Applicable tax rates.
+- CGST, SGST, IGST, and cess where applicable.
+- Shipping and other charges.
+- Rounding adjustments.
+- Notes and terms.
+- Payment status.
+- Attachments where appropriate.
+- Document history.
+
+Implement robust monetary arithmetic using decimal-safe calculations rather than binary floating-point arithmetic for financial totals.
+
+Support applicable inclusive-tax and exclusive-tax pricing.
+
+Support intra-state and inter-state tax treatment based on applicable rules and transaction context. Do not blindly infer tax treatment from an address without validating the relevant business rules.
+
+Allow authorized users to configure invoice prefixes, numbering sequences, and financial-year-based numbering.
+
+Prevent accidental duplicate document numbers within the applicable numbering scope.
+
+### Invoice templates
+
+Allow users to customize:
+- Company logo.
+- Brand colors.
+- Fonts from a supported set.
+- Header and footer.
+- Bank details.
+- Payment instructions.
+- Digital signature image where legally appropriate.
+- Authorized signatory information.
+- Terms and conditions.
+- Column visibility.
+- Paper size and layout.
+
+Provide professional PDF generation and print previews.
+
+Support A4 and A5 paper, along with configurable thermal receipt layouts such as 58 mm and 80 mm where supported by the selected printer workflow.
+
+Generate downloadable PDFs and provide print-friendly layouts.
+
+### Document conversion
+
+Allow valid workflow transitions, including:
+- Quotation to sales order or invoice.
+- Estimate to invoice.
+- Sales order to invoice.
+- Purchase order to goods receipt or purchase record.
+- Delivery challan to invoice where appropriate.
+
+Conversion must preserve relevant details and avoid duplicate stock movements or duplicated accounting entries.
+
+Track the source document and conversion history.
+
+### Foreign currency and discounts
+
+Support multiple currencies and configurable exchange rates.
+
+Store the original transaction currency and amount, the applicable exchange rate, and the organization's reporting-currency equivalent.
+
+Support item-wise discounts, percentage discounts, fixed discounts, and MRP-related pricing.
+
+Validate discount rules and display the calculation clearly.
+
+## 7. Product Catalog and Inventory
+
+Implement a real inventory management module.
+
+Each product should support:
+- Product name and description.
+- SKU.
+- Barcode.
+- HSN/SAC code.
+- Category and brand.
+- Unit of measurement.
+- Purchase price.
+- Sales price.
+- MRP.
+- Applicable tax configuration.
+- Opening stock.
+- Reorder threshold.
+- Preferred supplier.
+- Product images.
+- Active or archived status.
+
+Support services and non-stock items separately from physical inventory.
+
+### Inventory operations
+
+Track stock changes from:
+- Sales.
+- Purchases.
+- Sales returns.
+- Purchase returns.
+- Stock adjustments.
+- Stock transfers.
+- Opening balances.
+- Damaged or written-off stock.
+- Goods received and dispatched.
+
+Maintain an auditable inventory movement ledger.
+
+Stock changes must be transactionally consistent with the originating document. Prevent duplicate stock deductions when documents are edited, retried, or synchronized.
+
+### Stock valuation
+
+Support configurable costing methods, including weighted average and FIFO where implemented correctly.
+
+Show inventory valuation using documented cost-based methods.
+
+Sales-price-based stock summaries may be provided as estimates but must not be presented as accounting inventory cost.
+
+### Advanced inventory
+
+Implement:
+- Batch and lot tracking.
+- Manufacturing or packing dates where relevant.
+- Expiry dates.
+- Expiry alerts.
+- Serial number tracking.
+- IMEI tracking for relevant electronics.
+- Warranty information.
+- Multiple warehouses and branches.
+- Warehouse-to-warehouse transfers.
+- Stock reservations.
+- Barcode generation and printing.
+- Bulk CSV import and export.
+- Inventory adjustment history.
+
+Provide configurable low-stock alerts and prevent negative inventory by default. Permit an authorized override if business rules allow it.
+
+For large catalogs, support efficient search, filtering, pagination, and bulk operations.
+
+Do not invent a proprietary database of over 100,000 products. Provide import tools and an optional user-maintained catalog that can be populated from lawful, appropriately licensed sources.
+
+## 8. Point of Sale (POS)
+
+Create a fast POS interface optimized for retail counters.
+
+Requirements:
+- Search by product name, SKU, or barcode.
+- USB barcode scanner support through keyboard-wedge input.
+- Quantity changes.
+- Discount handling.
+- Customer selection.
+- Tax calculation.
+- Multiple payment methods.
+- Cash, UPI, card, bank transfer, and split payments.
+- Receipt printing.
+- Hold and resume sale.
+- Return and refund workflows.
+- Cash drawer session management.
+- Opening cash and closing reconciliation.
+- Cashier identification.
+- Daily sales summary.
+
+Support configurable keyboard shortcuts and minimize the number of actions needed for a normal sale.
+
+Make the POS usable with a keyboard and mouse, and on supported touchscreens.
+
+Do not require a specialized scanner. Support ordinary compatible scanners where they behave as keyboard input.
+
+## 9. Customers, Suppliers, and Party Ledgers
+
+Create a unified party directory with distinct customer, supplier, and combined-party roles.
+
+Store appropriate information:
+- Name.
+- Contact details.
+- Billing and shipping addresses.
+- GSTIN where applicable.
+- State and state code.
+- Payment terms.
+- Credit limit.
+- Opening balance.
+- Notes.
+- Tags.
+- Transaction history.
+
+Implement customer and supplier ledgers with:
+- Opening balances.
+- Invoices and bills.
+- Payments received.
+- Payments made.
+- Credit notes.
+- Debit notes.
+- Returns.
+- Adjustments.
+- Running balances.
+- Outstanding aging.
+
+Clearly distinguish debit and credit balances.
+
+Support statement generation and export.
+
+Allow authorized users to generate customer statements and supplier statements for selected periods.
+
+## 10. Payments and Cash Flow
+
+Implement payment collection, allocation, and reconciliation.
+
+Support:
+- Full payments.
+- Partial payments.
+- Advance payments.
+- Unallocated payments.
+- Split payments.
+- Refunds.
+- Payment reversals.
+- Payment allocation across invoices.
+- Cash-in-hand.
+- Multiple bank accounts.
+- Multiple payment methods.
+- Bank transfer references.
+- UPI transaction references.
+
+A payment must be recorded only once, even if a user retries an operation.
+
+Support configurable payment reminders through in-app notifications and optional integrations.
+
+Generate payment receipts and customer statements.
+
+Provide optional QR code generation for payment details or configured UPI payment requests. Clearly distinguish a generated payment QR from confirmation that money has been received.
+
+Do not claim a payment has succeeded based only on opening a payment app or displaying a QR code.
+
+## 11. Expenses and Bookkeeping
+
+Build an expense management and accounting module.
+
+Support:
+- Expense categories.
+- Supplier-linked expenses.
+- Recurring expenses.
+- Rent, utilities, salaries, travel, transport, and other configurable categories.
+- Expense attachments.
+- Tax information where applicable.
+- Expense approval workflows.
+- Cash and bank payment accounts.
+- Reimbursements where supported.
+- Expense reports.
+
+Implement a proper double-entry accounting engine.
+
+Include:
+- Chart of accounts.
+- Journal entries.
+- General ledger.
+- Trial balance.
+- Accounts receivable.
+- Accounts payable.
+- Sales and purchase registers.
+- Cash book.
+- Bank book.
+- Opening balances.
+- Period closing.
+- Reversals and adjustments.
+- Audit trails.
+
+Every posted accounting transaction must balance.
+
+Avoid directly editing posted journal entries without traceable reversal or correction procedures.
+
+Define clear posting rules for invoices, purchases, payments, returns, expenses, taxes, and inventory movements.
+
+Use consistent accounting dates and financial-period validation.
+
+## 12. Financial Reporting
+
+Generate reports from actual transaction data.
+
+Include:
+- Profit and loss statement.
+- Balance sheet.
+- Cash flow report.
+- Trial balance.
+- General ledger.
+- Cash book.
+- Bank book.
+- Sales register.
+- Purchase register.
+- Tax summary.
+- Customer outstanding report.
+- Supplier outstanding report.
+- Party aging report.
+- Inventory valuation.
+- Stock movement report.
+- Batch expiry report.
+- Item profitability where supported by the costing model.
+- Sales by product.
+- Sales by customer.
+- Sales by category.
+- Purchase analysis.
+- Expense analysis.
+- Tax collected and input tax summaries.
+- POS shift reports.
+
+Allow date filters, comparison periods, branch filters, and exports to CSV, spreadsheet-compatible formats, and PDF where appropriate.
+
+Reconcile reports against their underlying ledger entries.
+
+Never label sales revenue as net profit. Document assumptions and limitations for cash flow and profitability calculations.
+
+## 13. Indian GST and Compliance
+
+Build an India-focused GST module with configurable tax rules.
+
+Support workflows for:
+- GST registration details.
+- GSTIN validation and storage.
+- HSN/SAC management.
+- Taxable and exempt items.
+- Applicable CGST, SGST, IGST, and cess.
+- Intra-state and inter-state transactions.
+- Sales and purchase registers.
+- Input tax credit tracking.
+- Credit and debit notes.
+- GST summaries.
+- GSTR-1 preparation data.
+- GSTR-3B preparation summaries.
+- Purchase reconciliation and supported GSTR-2B data imports.
+- E-invoice data preparation.
+- E-way bill data preparation.
+- Export of compatible structured data when specifications are verified.
+- Tax-period reports.
+- Exception and discrepancy reports.
+
+Support imports of relevant GST portal downloads where their formats are documented and supported.
+
+Design an adapter architecture for official GST, e-invoicing, and e-way bill services.
+
+Important compliance rules:
+- Do not fabricate government API access.
+- Do not claim that IRNs, e-way bills, or GST returns have been generated, filed, or accepted unless an authorized integration confirms the operation.
+- Implement official integrations only when access, credentials, technical specifications, and legal authorization are available.
+- Otherwise provide preparation, validation, and export workflows with clear status labels.
+- Validate tax calculations against current applicable rules before release.
+- Keep tax rates and rules configurable and versioned rather than hardcoding assumptions throughout the application.
+- Include effective dates and references for tax-rule changes.
+- Make clear that reports are assistance for compliance and may require review by a qualified professional.
+
+GST outputs must be tested against verified examples and reviewed by an appropriately qualified Indian tax professional before being advertised as filing-ready.
+
+## 14. AI-Assisted Bookkeeping
+
+Design an optional AI-assisted document-processing module.
+
+Users should be able to upload a supplier invoice, receipt, or bank statement in supported formats.
+
+The system should attempt to extract:
+- Supplier information.
+- Invoice number and date.
+- GSTIN.
+- Product descriptions.
+- HSN/SAC codes when present.
+- Quantities.
+- Unit prices.
+- Taxable values.
+- Tax rates.
+- Tax amounts.
+- Document totals.
+- Payment references.
+
+Use a modular OCR and extraction pipeline. Allow a local OCR engine or an optional external AI provider.
+
+Do not require a proprietary AI API for core application functionality.
+
+Important safeguards:
+- Display extracted information for human review.
+- Show uncertainty and extraction errors.
+- Validate totals and tax arithmetic.
+- Never automatically post unreviewed documents into the accounting ledger.
+- Do not update inventory until the purchase transaction has been confirmed.
+- Keep uploaded documents private and apply configurable retention rules.
+- Never send financial documents to external AI services without explicit configuration and disclosure.
+
+### Bank reconciliation
+
+Allow users to import supported bank statements in CSV or other documented formats.
+
+Normalize transactions and suggest matches against recorded payments, invoices, and expenses.
+
+Support:
+- Exact and fuzzy matching.
+- Duplicate detection.
+- Unmatched transaction review.
+- Manual allocation.
+- Reconciliation reports.
+- Audit history.
+
+Do not automatically alter posted accounting records without user approval.
+
+## 15. Recurring Billing and Automation
+
+Support configurable recurring invoice schedules.
+
+Include:
+- Daily, weekly, monthly, quarterly, and yearly schedules where applicable.
+- Start and end dates.
+- Automatic draft creation.
+- Optional automatic finalization under authorized rules.
+- Due-date calculation.
+- Reminder schedules.
+- Failure handling.
+- Retry rules.
+- Automation logs.
+
+Provide a scheduler that works in the actual deployment environment.
+
+Do not claim scheduled jobs work when the application is closed unless the architecture supports server-side or operating-system scheduling.
+
+Allow users to inspect, pause, resume, and cancel recurring tasks.
+
+## 16. Communications and Customer Engagement
+
+Implement optional communication integrations.
+
+Support:
+- Invoice sharing through supported channels.
+- Email delivery through a configured email provider.
+- WhatsApp integration through authorized APIs.
+- SMS integration through a configured provider.
+- Customer payment reminders.
+- Supplier payment reminders.
+- Customer-facing product catalogs.
+- Shareable document links.
+- Customer loyalty points, if enabled.
+
+Make integrations modular and replaceable.
+
+Do not scrape messaging platforms, bypass provider restrictions, or send bulk messages without consent and appropriate safeguards.
+
+Show delivery status only when the integration supplies reliable delivery information.
+
+Never expose private documents through guessable public URLs. Use access-controlled sharing links with configurable expiry and revocation.
+
+## 17. Offline-First Operation and Synchronization
+
+Offline support is a core product requirement.
+
+Allow supported operations to continue without an internet connection.
+
+At minimum, the local deployment should support:
+- Viewing local products and parties.
+- Creating draft documents.
+- Recording sales and payments.
+- Viewing locally available reports.
+- Printing supported documents.
+- Exporting and backing up data.
+
+For synchronized deployments:
+- Use a persistent local database.
+- Queue offline operations.
+- Assign stable unique operation identifiers.
+- Implement idempotent synchronization.
+- Track synchronization status.
+- Detect concurrent edits.
+- Provide understandable conflict resolution.
+- Preserve audit history.
+- Avoid duplicate invoices, payments, or stock movements.
+- Make data ownership and synchronization behavior transparent.
+
+Do not use last-write-wins for financial transactions without appropriate safeguards.
+
+Document which features are fully offline, partially offline, or require an external service.
+
+## 18. Import, Export, Backup, and Restore
+
+Provide:
+- CSV import for products, customers, suppliers, opening balances, and supported transaction records.
+- CSV export for applicable business records.
+- Spreadsheet-compatible report exports.
+- PDF document exports.
+- Complete database backup.
+- Backup verification.
+- Restore workflow.
+- Import preview.
+- Field mapping.
+- Validation errors.
+- Duplicate detection.
+- Dry-run import.
+- Import summary and audit log.
+
+Use documented, open data formats wherever practical.
+
+Backups must preserve relationships, document numbering state, inventory movements, and accounting records.
+
+For encrypted backups, use established cryptographic libraries and secure key handling.
+
+Never claim a backup is valid without verifying that it can be read and restored.
+
+## 19. Security and Privacy
+
+Implement:
+- Strong authentication for server deployments.
+- Secure password hashing.
+- Session expiration and revocation.
+- Role-based authorization.
+- Input validation.
+- Protection against common web vulnerabilities.
+- CSRF protection where applicable.
+- Rate limiting for sensitive endpoints.
+- Safe file upload validation.
+- Secret management through environment configuration.
+- Audit logs.
+- Database isolation between organizations.
+- Secure backup procedures.
+- Configurable retention policies.
+
+Never store passwords in plaintext.
+
+Never commit credentials, signing keys, API secrets, or real customer financial information to source control.
+
+Do not transmit telemetry or analytics by default without explicit, informed opt-in.
+
+Document how users can access, export, back up, and delete their own data, subject to applicable legal record-retention obligations.
+
+## 20. Accessibility and Internationalization
+
+Provide:
+- Keyboard navigation.
+- Accessible form labels.
+- Screen-reader-friendly controls.
+- Visible focus indicators.
+- Clear validation errors.
+- Appropriate contrast.
+- Responsive layouts.
+- Configurable date formats.
+- Configurable number formats.
+- Currency formatting.
+- English as the initial interface language.
+- Architecture that supports future Malayalam, Hindi, and other translations.
+
+Support Indian business conventions while allowing international businesses to configure their own settings.
+
+## 21. Data Model
+
+Design a normalized relational schema with appropriate indexes, constraints, foreign keys, and migration scripts.
+
+At minimum, consider these entities:
+
+- Organizations.
+- Organization settings.
+- Users.
+- Memberships.
+- Roles and permissions.
+- Branches.
+- Warehouses.
+- Financial periods.
+- Parties.
+- Party addresses.
+- Products.
+- Product categories.
+- Units of measurement.
+- Tax codes and tax-rule versions.
+- Price lists.
+- Documents.
+- Document line items.
+- Document number sequences.
+- Document conversion relationships.
+- Payments.
+- Payment allocations.
+- Accounts.
+- Journal entries.
+- Journal lines.
+- Inventory movements.
+- Inventory balances.
+- Stock transfers.
+- Batches.
+- Serial numbers.
+- Expenses.
+- Bank accounts.
+- Imported bank transactions.
+- Reconciliation matches.
+- Recurring schedules.
+- Notifications.
+- Attachments.
+- Audit events.
+- Synchronization operations.
+- Backup metadata.
+
+Define relationships explicitly.
+
+Use appropriate decimal precision for money, quantities, exchange rates, and tax calculations.
+
+Use database transactions to protect critical workflows.
+
+Document which fields are mutable, which are immutable after posting, and how corrections are recorded.
+
+## 22. API and Business Logic
+
+Use a clearly structured service layer.
+
+Separate:
+- Document validation.
+- Tax calculation.
+- Pricing and discount calculation.
+- Inventory posting.
+- Accounting posting.
+- Payment allocation.
+- Document conversion.
+- Report generation.
+- Synchronization.
+- Notifications.
+- External integrations.
+
+Implement transactional workflows for important operations.
+
+For example, finalizing a sales invoice should:
+1. Validate the document and organization permissions.
+2. Validate numbering and accounting-period rules.
+3. Calculate and verify totals.
+4. Verify stock availability when applicable.
+5. Persist the finalized document.
+6. Record inventory movements.
+7. Create the required accounting entries.
+8. Commit the entire operation atomically.
+9. Return the finalized document and its status.
+
+If any required step fails, roll back the transaction.
+
+Do not create an invoice successfully while silently failing to update its required accounting or inventory records.
+
+Use explicit status transitions and idempotency keys for retriable operations.
+
+Validate all critical rules on the backend.
+
+## 23. User Interface and Navigation
+
+Create a coherent application shell with these main sections:
+
+1. Dashboard.
+2. Sales.
+3. Purchases.
+4. Inventory.
+5. POS.
+6. Parties.
+7. Payments.
+8. Expenses.
+9. Accounting.
+10. Reports.
+11. GST.
+12. Automations.
+13. Integrations.
+14. Users and permissions.
+15. Settings.
+
+Adapt navigation to user permissions and screen size.
+
+Provide:
+- Global search.
+- Contextual actions.
+- Breadcrumbs.
+- Filterable tables.
+- Pagination.
+- Bulk actions.
+- Helpful empty states.
+- Loading states.
+- Clear success and error messages.
+- Confirmation for destructive actions.
+- Undo where safe.
+- Keyboard shortcuts for frequent tasks.
+
+Prioritize fast workflows over decorative complexity.
+
+Every visible action must have a meaningful implementation or be clearly marked as unavailable, planned, or requiring configuration.
+
+Do not use fake analytics, hardcoded transaction histories, decorative charts presented as live data, or buttons that do nothing.
+
+## 24. Testing and Quality Assurance
+
+Create a comprehensive test suite.
+
+### Unit tests
+Test:
+- Tax calculations.
+- Inclusive and exclusive pricing.
+- Discount calculations.
+- Rounding.
+- Currency conversion.
+- Document totals.
+- Inventory valuation.
+- Stock movements.
+- Payment allocation.
+- Accounting postings.
+- Aging calculations.
+- Permissions.
+
+### Integration tests
+Test:
+- Invoice creation and finalization.
+- Purchase posting.
+- Stock adjustments.
+- Returns.
+- Partial payments.
+- Document conversion.
+- Journal balancing.
+- Bank reconciliation.
+- Imports and exports.
+- Database migrations.
+- Offline synchronization.
+- Multi-organization isolation.
+
+### End-to-end tests
+Test realistic workflows:
+- Create an organization.
+- Add a customer and products.
+- Generate a quotation.
+- Convert it into an invoice.
+- Record a partial payment.
+- Print or export the invoice.
+- Verify the remaining customer balance.
+- Verify the inventory movement.
+- Verify the accounting entries.
+- Confirm that the financial reports reconcile.
+
+Also test permission boundaries, invalid inputs, retries, duplicate submissions, and failure recovery.
+
+Use deterministic test data. Never use real customer financial information in automated tests.
+
+## 25. Development and Deployment
+
+Provide:
+- A clear project structure.
+- A README.
+- Prerequisites.
+- Installation instructions.
+- Development commands.
+- Database migration commands.
+- Test commands.
+- Production build instructions.
+- Self-hosting instructions.
+- Environment variable documentation.
+- Backup and restore instructions.
+- Troubleshooting.
+- Architecture documentation.
+- API documentation.
+- Contribution guidelines.
+- A suitable open-source license.
+
+Use environment templates without real secrets.
+
+Provide containerized deployment where appropriate, without making containers mandatory for local desktop use.
+
+Document supported operating systems and database configurations.
+
+## 26. Open-Source Requirements
+
+Select an appropriate OSI-approved license after considering the project's goals and dependencies. Do not silently copy proprietary code, artwork, product databases, or protected branding.
+
+Audit dependency licenses.
+
+Document third-party components and their licenses.
+
+Keep the product independently branded as OpenKhata.
+
+Avoid mandatory proprietary services for core functionality.
+
+Make optional integrations clearly identifiable and replaceable.
+
+Ensure user data can be exported without requiring a paid account.
+
+## 27. Implementation Strategy
+
+Build the application incrementally.
+
+### Phase 1: Functional foundation
+- Project setup.
+- Design system.
+- Organization setup.
+- Database and migrations.
+- Authentication and permissions.
+- Products and parties.
+- Basic sales invoices.
+- Tax calculations.
+- PDF generation.
+- Basic inventory movements.
+- Local persistence.
+
+### Phase 2: Business workflows
+- Quotations and document conversion.
+- Purchases.
+- Supplier and customer ledgers.
+- Payments.
+- Returns.
+- Expenses.
+- Accounting engine.
+- Financial reports.
+
+### Phase 3: Retail and inventory
+- POS.
+- Barcode workflows.
+- Multiple warehouses.
+- Batch and expiry tracking.
+- Serial and IMEI tracking.
+- Stock valuation.
+
+### Phase 4: Indian compliance
+- GST reports.
+- GSTR preparation and supported imports.
+- E-invoice and e-way bill preparation.
+- Structured exports.
+- Compliance validation.
+
+### Phase 5: Advanced operations
+- Recurring invoices.
+- Notifications.
+- Bank reconciliation.
+- OCR-assisted bookkeeping.
+- Optional messaging integrations.
+- Multi-user synchronization.
+- Customer-facing catalog.
+
+### Phase 6: Production readiness
+- Security review.
+- Performance optimization.
+- Accessibility review.
+- Backup and restore validation.
+- Migration testing.
+- Packaging.
+- Documentation.
+- Release builds.
+
+Phases may overlap when dependencies allow, but financial correctness and data integrity must come before advanced automation.
+
+## 28. Execution Rules
+
+Begin by inspecting the current project, identifying its stack, and reporting any important constraints.
+
+Then create a concise implementation plan and begin building the actual application.
+
+Do not stop after creating the plan.
+
+Do not replace working code with placeholder pages.
+
+Do not claim a feature is complete unless it has working logic, persistence, validation, and appropriate tests.
+
+If the full specification cannot be completed in one session, implement a coherent, functional vertical slice first, then continue in priority order.
+
+Prefer a small number of fully working features over dozens of simulated features.
+
+For each completed module:
+- Explain what works.
+- Identify important limitations.
+- Run relevant tests.
+- Fix discovered issues.
+- Update documentation.
+
+Do not expose sensitive information in logs.
+
+Do not invent successful external integrations, compliance approvals, test results, or deployment outcomes.
+
+## 29. Definition of Done
+
+OpenKhata's first usable release must allow a business to:
+
+1. Create and configure an organization.
+2. Add products, services, customers, and suppliers.
+3. Configure applicable taxes.
+4. Create and finalize a valid invoice.
+5. Calculate totals correctly.
+6. Generate a professional invoice PDF.
+7. Record a full or partial payment.
+8. Update the customer ledger.
+9. Update inventory when applicable.
+10. Generate balanced accounting entries.
+11. View basic sales, outstanding, and inventory reports.
+12. Export its data.
+13. Back up and restore its records.
+14. Operate locally without depending on a proprietary cloud service.
+15. Run the relevant automated tests successfully.
+
+The final result should feel like a serious, reliable business application, not a tutorial project.
+
+Build OpenKhata to be maintainable, auditable, extensible, privacy-respecting, and genuinely useful to small businesses.
+
+**Start by inspecting the repository and implementing the first complete, tested vertical slice.**

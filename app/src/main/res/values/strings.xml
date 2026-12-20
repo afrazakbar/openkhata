@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">OpenKhata</string>
+    <string name="tagline">Your business. Your books. Your control.</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_sales">Sales</string>
+    <string name="nav_pos">POS</string>
+    <string name="nav_inventory">Items</string>
+    <string name="nav_more">More</string>
+    <string name="nav_purchases">Purchases</string>
+    <string name="nav_parties">Parties</string>
+    <string name="nav_payments">Payments</string>
+    <string name="nav_expenses">Expenses</string>
+    <string name="nav_accounting">Accounting</string>
+    <string name="nav_reports">Reports</string>
+    <string name="nav_gst">GST Center</string>
+    <string name="nav_settings">Settings</string>
+</resources>
